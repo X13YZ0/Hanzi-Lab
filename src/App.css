@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+Thai:wght@300;400;600&family=IBM+Plex+Sans+Thai:wght@300;400;600&display=swap');
+
+:root {
+  --bg-primary: #f7f4ed;
+  --bg-paper: #fefcf7;
+  --bg-matcha: #e6f0e6;
+  --matcha-dark: #7c9a7e;
+  --matcha-light: #d4e4d4;
+  --text-primary: #3b3b3b;
+  --text-secondary: #6b6b6b;
+  --text-muted: #9b9b9b;
+  --accent: #88a88a;
+  --accent-soft: #bcd0bc;
+  --brown: #a89f91;
+  --brown-light: #e5ddd3;
+  --border: #e0dcd2;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.1);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font-serif: 'Noto Serif SC', 'Noto Sans Thai', serif;
+  --font-sans: 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-primary);
+  background-image: radial-gradient(circle at 20% 20%, rgba(188, 208, 188, 0.15) 0%, transparent 50%);
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* จำลองเสียงฝน (optional) - UI ปุ่ม */
+.rain-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  z-index: 999;
+  transition: all 0.3s;
+}
+.rain-toggle:hover {
+  background: var(--matcha-light);
+}
+
+/* container */
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Navigation - Study Dashboard Tabs */
+.main-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  background: rgba(254, 252, 247, 0.8);
+  backdrop-filter: blur(12px);
+  border-radius: 40px;
+  padding: 0.4rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 0.6rem 1.4rem;
+  border-radius: 30px;
+  transition: all 0.25s;
+  background: transparent;
+  font-family: var(--font-sans);
+}
+
+.nav-link:hover {
+  background: var(--matcha-light);
+  color: var(--text-primary);
+}
+
+.nav-link.active {
+  background: var(--matcha-dark);
+  color: white;
+  font-weight: 600;
+}
+
+/* Card */
+.card {
+  background: var(--bg-paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 1.8rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+}
+
+/* Tabs inside reader */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.8rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.tab {
+  padding: 0.6rem 1.5rem;
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+
+.tab:hover {
+  color: var(--text-primary);
+}
+
+.tab.active {
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom-color: var(--matcha-dark);
+}
+
+/* Textarea */
+.reader-textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  font-size: 1.2rem;
+  font-family: var(--font-serif);
+  background: var(--bg-paper);
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color: var(--text-primary);
+}
+
+.reader-textarea:focus {
+  outline: none;
+  border-color: var(--matcha-dark);
+  box-shadow: 0 0 0 4px rgba(124, 154, 126, 0.15);
+}
+
+/* Word in Explorer */
+.word-span {
+  cursor: pointer;
+  display: inline-block;
+  margin: 0 2px;
+  padding: 0 2px;
+  border-radius: 4px;
+  transition: background 0.2s;
+  font-family: var(--font-serif);
+}
+
+.word-span:hover {
+  background: var(--matcha-light);
+}
+
+/* Popup - Note card */
+.popup-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.1);
+  backdrop-filter: blur(2px);
+}
+
+.popup-card {
+  position: absolute;
+  background: #fdfaf2;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  min-width: 240px;
+  max-width: 340px;
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-sans);
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.popup-close {
+  float: right;
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+/* Vocab list */
+.vocab-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.vocab-item {
+  background: var(--bg-paper);
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--matcha-dark);
+  transition: transform 0.2s;
+  font-family: var(--font-serif);
+}
+
+.vocab-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.vocab-actions button {
+  margin-right: 0.3rem;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  background: var(--matcha-light);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.vocab-actions button:hover {
+  background: var(--accent-soft);
+}
+
+/* Write Practice */
+.write-practice {
+  text-align: center;
+}
+
+.hanzi-writer-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.canvas-box {
+  width: 200px;
+  height: 200px;
+  border: 2px dashed var(--matcha-dark);
+  background: #faf8f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-serif);
+  color: var(--text-muted);
+}
+
+/* Full Translation pairs */
+.translation-block {
+  margin-top: 1.5rem;
+}
+
+.sentence-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.sentence-chinese {
+  font-size: 1.3rem;
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+.sentence-thai {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+.explanation-text {
+  font-size: 0.9rem;
+  color: var(--matcha-dark);
+  font-style: italic;
+  margin-top: 0.2rem;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: var(--matcha-dark);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #6b8b6d;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--matcha-dark);
+  color: var(--matcha-dark);
+}
+
+.btn-outline:hover {
+  background: var(--matcha-light);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .app-container {
+    padding: 1rem;
+  }
+  .main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
